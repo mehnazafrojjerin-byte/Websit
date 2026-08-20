@@ -1,0 +1,90 @@
+/* Custom Styles & Animations */
+
+/* Base Styles */
+html {
+    scroll-padding-top: 80px; /* Offset for sticky header */
+}
+
+/* Custom Selection */
+::selection {
+    background-color: rgba(99, 102, 241, 0.3); /* Primary color with opacity */
+    color: inherit;
+}
+
+/* Animations */
+@keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+/* Scroll Reveal Classes */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-up.active,
+.reveal-left.active,
+.reveal-right.active {
+    opacity: 1;
+    transform: translate(0);
+}
+
+/* Cards & Hover Effects */
+.skill-card {
+    @apply bg-white dark:bg-dark-card p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center transition-all duration-300;
+}
+.skill-card:hover {
+    @apply shadow-xl transform -translate-y-2 border-primary/30;
+}
+
+.service-card {
+    @apply bg-gray-50 dark:bg-gray-800/50 p-8 rounded-2xl border border-transparent transition-all duration-300;
+}
+.service-card:hover {
+    @apply bg-white dark:bg-dark-card shadow-lg border-gray-200 dark:border-gray-700 transform -translate-y-1;
+}
+
+/* Navigation Link Effects */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #6366f1; /* Primary color */
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-link {
+    @apply block py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors;
+}
